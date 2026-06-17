@@ -40,30 +40,31 @@ public class Eye
   }
 
   public void UpdatePupil(float delta)
-  {
+  {    
     // has to be at the start of the update cycle for some reason
     pupilPos = GetMousePosition();
 
+    float dx, dy, angle, dxx, dyy = 0f;
     if (!CheckCollisionPointCircle(pupilPos, scleraPos, scleraRadiusH - pupilRadiusH))
     {
-      float dx = pupilPos.X - scleraPos.X;
-      float dy = pupilPos.Y - scleraPos.Y;
+      dx = pupilPos.X - scleraPos.X;
+      dy = pupilPos.Y - scleraPos.Y;
 
-      float angle = Atan2(dy, dx);
-      float dxx = (scleraRadiusH - pupilRadiusH)*Cos(angle);
-      float dyy = (scleraRadiusH - pupilRadiusH)*Sin(angle);
+      angle = Atan2(dy, dx);
+      dxx = (scleraRadiusH - pupilRadiusH)*Cos(angle);
+      dyy = (scleraRadiusH - pupilRadiusH)*Sin(angle);
 
       pupilPos.X = scleraPos.X + dxx;
       pupilPos.Y = scleraPos.Y + dyy;
     }
     else if (!CheckCollisionPointCircle(pupilPos, scleraPos, scleraRadiusV - (pupilRadiusV+30)))
     {
-      float dx = pupilPos.X - scleraPos.X;
-      float dy = pupilPos.Y - scleraPos.Y;
+      dx = pupilPos.X - scleraPos.X;
+      dy = pupilPos.Y - scleraPos.Y;
 
-      float angle = Atan2(dy, dx);
-      float dxx = (scleraRadiusV - (pupilRadiusV+30))*Cos(angle);
-      float dyy = (scleraRadiusV - (pupilRadiusV+30))*Sin(angle);
+      angle = Atan2(dy, dx);
+      dxx = (scleraRadiusV - (pupilRadiusV+30))*Cos(angle);
+      dyy = (scleraRadiusV - (pupilRadiusV+30))*Sin(angle);
 
       pupilPos.X = scleraPos.X + dxx;
       pupilPos.Y = scleraPos.Y + dyy;
