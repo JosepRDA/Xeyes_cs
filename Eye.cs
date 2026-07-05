@@ -39,7 +39,7 @@ public class Eye
     DrawEllipseV(pupilPos, pupilRadiusH, (pupilRadiusV+30), Black); // pupil
   }
 
-  public void UpdatePupil(float delta)
+  public void UpdatePupil()
   {    
     // has to be at the start of the update cycle for some reason
     pupilPos = GetMousePosition();

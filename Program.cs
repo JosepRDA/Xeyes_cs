@@ -18,9 +18,8 @@ internal class Program
     
     while (!WindowShouldClose())
     {
-      float delta = GetFrameTime();
-      e1.UpdatePupil(delta);
-      e2.UpdatePupil(delta);
+      e1.UpdatePupil();
+      e2.UpdatePupil();
 
       BeginDrawing();
         ClearBackground(Black);
